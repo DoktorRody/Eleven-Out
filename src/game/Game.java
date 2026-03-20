@@ -1,9 +1,27 @@
 package game;
 
+import players.CommandLineHuman;
+
 public class Game {
     public static void main(String[] args) {
         Deck d = new Deck(11);
-        System.out.println(d.toString());
-        Player p = new Player(20,d);
+        CommandLineHuman h1 = new CommandLineHuman(20,d);
+        CommandLineHuman h2 = new CommandLineHuman(20,d);
+
+        //false: h1 true: h2
+        boolean turn = false;
+        while (!h1.getHand().isEmpty() && !h2.getHand().isEmpty()){
+            if(turn){
+                System.out.println();
+                System.out.println("Player 2s turn");
+                h2.makeTurn();
+            }
+            else {
+                System.out.println();
+                System.out.println("Player 1s turn");
+                h1.makeTurn();
+            }
+            turn = !turn;
+        }
     }
 }

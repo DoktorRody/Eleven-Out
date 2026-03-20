@@ -14,9 +14,6 @@ public class Deck {
 
 
 
-
-
-
     public Deck(int startingNumber) {
         //create variables. the game is 1 based, but the array is 0 based
         this.startingNumber = startingNumber;
@@ -27,16 +24,16 @@ public class Deck {
 
         //fill the deck
         for (int j = 0; j < numberOfColors; j++) {
-            deck[j*cardsPerColor + startingNumber - 1] = new Card(null,startingNumber,Color.values()[j]);
+            deck[j*cardsPerColor + startingNumber - 1] = new Card(null,startingNumber, Color.values()[j]);
 
             //going down to 1
             for (int i = startingNumber - 1; i > 0; i--) {
-                deck[j*cardsPerColor + i - 1] = new Card(deck[j*cardsPerColor + i],i,Color.values()[j]);
+                deck[j*cardsPerColor + i - 1] = new Card(deck[j*cardsPerColor + i],i, Color.values()[j]);
             }
 
             //going up to card per color
             for (int i = startingNumber + 1; i <= cardsPerColor;i++){
-                deck[j*cardsPerColor + i - 1] = new Card(deck[j*cardsPerColor + i -2],i,Color.values()[j]);
+                deck[j*cardsPerColor + i - 1] = new Card(deck[j*cardsPerColor + i -2],i, Color.values()[j]);
             }
         }
 
@@ -58,6 +55,17 @@ public class Deck {
 
     public boolean isPlayed(Card card){
         return playedCards.contains(card);
+    }
+
+
+
+    //Debugging Methods
+    protected void printShuffledDeck(){
+        StringBuilder s = new StringBuilder();
+        for (Card c : shuffledDeck) {
+            s.append(c.toString());
+        }
+        System.out.println(s);
     }
 
     @Override
