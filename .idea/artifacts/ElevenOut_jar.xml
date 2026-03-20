@@ -1,0 +1,9 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="ElevenOut:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/ElevenOut_jar</output-path>
+    <root id="archive" name="ElevenOut.jar">
+      <element id="module-output" name="ElevenOut" />
+      <element id="module-source" name="ElevenOut" />
+    </root>
+  </artifact>
+</component>
