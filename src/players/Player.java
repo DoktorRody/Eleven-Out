@@ -13,6 +13,7 @@ public abstract class Player {
     protected ArrayList<Card> hand = new ArrayList<>();
     protected Deck deck;
     protected static final int HOW_MANY_DRAWS = 3;
+    boolean forcedToPlay = true;
 
     public Player (int cardsPerPlayer, Deck deck){
         this.deck = deck;
@@ -32,9 +33,14 @@ public abstract class Player {
         if(!containsPlayable())
             return;
 
+        //no way of not playing here
         while(wannaPlay() && containsPlayable()){
-            playCard(chooseCard(7, Color.RED).get());
+            playCard(chooseCard(7, Color.RED).orElseThrow());
         }
+    }
+
+    public void sortHand(){
+        Collections.sort(hand);
     }
 
     protected void playCard (Card cardToPlay){
@@ -44,10 +50,10 @@ public abstract class Player {
                 deck.addToPlayedCard(cardToPlay);
             }
             else {
-                throw new RuntimeException("previous card is not played");
+                System.out.println("previous card is not played");
             }
         } else {
-            throw new RuntimeException("card is not in the hand");
+            System.out.println("card is not in the hand");
         }
     }
 
