@@ -24,6 +24,7 @@ public abstract class Player {
     //turn method consisting of first drawing if you have to, and even skipping when 3
     //are drawn, and the asking which card the player wants to play, until he is done
     public void makeTurn (){
+        showPlayedCards();
         for(int i = 0; i < HOW_MANY_DRAWS; i++){
             if(!containsPlayable()){
                 Optional<Card> opt = deck.draw();
@@ -84,6 +85,8 @@ public abstract class Player {
         return Optional.ofNullable(found);
     }
 
+
+    public abstract void showPlayedCards();
 
 
     //Debugging methods

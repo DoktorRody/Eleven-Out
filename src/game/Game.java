@@ -9,6 +9,8 @@ public class Game {
         CommandLineHuman h1 = new CommandLineHuman(20,d);
         CommandLineHuman h2 = new CommandLineHuman(20,d);
 
+        //needs logik for how begins
+
         //false: h1 true: h2
         boolean turn = false;
         while (!h1.getHand().isEmpty() && !h2.getHand().isEmpty()){
@@ -24,5 +26,9 @@ public class Game {
             }
             turn = !turn;
         }
+        if(h1.getHand().isEmpty())
+            System.out.println("player 1 won");
+        if(h2.getHand().isEmpty())
+            System.out.println("player 2 won");
     }
 }

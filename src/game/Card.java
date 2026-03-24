@@ -38,10 +38,11 @@ public class Card implements Comparable<Card>{
     //prints the number in the according color
     @Override
     public String toString(){
-        if (previous == null)
-            return new Ansi(color.getAnsiCode()).colorize(String.valueOf(number)) + " ";
-        else
-            return new Ansi(color.getAnsiCode()).colorize(String.valueOf(number)) + " ";
+        return new Ansi(color.getAnsiCode()).colorize(String.valueOf(number)) + " ";
+    }
+
+    public String colorize(Ansi extra) {
+        return extra.and(new Ansi(color.getAnsiCode())).colorize(String.valueOf(number)) + " ";
     }
 
     public String debugString(){

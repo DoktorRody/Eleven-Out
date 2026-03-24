@@ -59,7 +59,13 @@ public class Deck {
         return playedCards.contains(card);
     }
 
+    public Set<Card> getPlayedCards() {
+        return playedCards;
+    }
 
+    public int getStartingNumber() {
+        return startingNumber;
+    }
 
     //Debugging Methods
     protected void printShuffledDeck(){
