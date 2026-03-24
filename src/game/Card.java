@@ -1,5 +1,7 @@
 package game;
 
+//build as a linked list referencing the card that has to be played before our
+//current one
 public class Card implements Comparable<Card>{
     private final Card previous;
     private final int number;
@@ -15,6 +17,8 @@ public class Card implements Comparable<Card>{
     public int getNumber() { return number; }
     public Color getColor() { return color; }
 
+    //makes cards sortable first sort by colors according the order in Color
+    //then by numbers
     @Override
     public int compareTo(Card other) {
         if(this.color.ordinal() < other.getColor().ordinal())
@@ -31,8 +35,16 @@ public class Card implements Comparable<Card>{
         return 0;
     }
 
+    //prints the number in the according color
     @Override
     public String toString(){
+        if (previous == null)
+            return new Ansi(color.getAnsiCode()).colorize(String.valueOf(number)) + " ";
+        else
+            return new Ansi(color.getAnsiCode()).colorize(String.valueOf(number)) + " ";
+    }
+
+    public String debugString(){
         if (previous == null)
             return ("number: ") + (number) + ("  color: " ) + (color) + ("  Starting Number\n");
         else

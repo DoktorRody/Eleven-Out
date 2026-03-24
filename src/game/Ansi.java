@@ -102,17 +102,8 @@ public final class Ansi {
         return new Ansi(both.toArray(new String[] {}));
     }
 
-    public String getCodes_str(){
-        return codes_str;
-    }
-
     public String colorize(String original) {
         return codes_str + original + SANE;
-    }
-
-    public static String colorize(String original, String... codes) {
-        Ansi tempAnsi = new Ansi(codes);
-        return tempAnsi.getCodes_str() + original + SANE;
     }
 
     public String format(String template, Object... args) {

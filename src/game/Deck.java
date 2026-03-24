@@ -41,12 +41,14 @@ public class Deck {
         Collections.shuffle(shuffledDeck);
     }
 
+    //draws a card if there are any left
     public Optional<Card> draw(){
         if (shuffledDeck.isEmpty())
             return Optional.empty();
         return Optional.of(shuffledDeck.removeLast());
     }
 
+    //adds a card to the played cards pile if it not already in there
     public void addToPlayedCard(Card playedCard){
         if(!playedCards.contains(playedCard))
             playedCards.add(playedCard);

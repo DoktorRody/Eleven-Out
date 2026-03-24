@@ -21,6 +21,8 @@ public abstract class Player {
             hand.add(deck.draw().orElseThrow());
     }
 
+    //turn method consisting of first drawing if you have to, and even skipping when 3
+    //are drawn, and the asking which card the player wants to play, until he is done
     public void makeTurn (){
         for(int i = 0; i < HOW_MANY_DRAWS; i++){
             if(!containsPlayable()){
@@ -43,6 +45,8 @@ public abstract class Player {
         Collections.sort(hand);
     }
 
+    //gets a card as input, checks if its playable and then removes it form hand and
+    //adds it to the played cards
     protected void playCard (Card cardToPlay){
         if(hand.contains(cardToPlay)){
             if (deck.isPlayed(cardToPlay.getPrevious()) || cardToPlay.getPrevious() == null){
@@ -57,6 +61,7 @@ public abstract class Player {
         }
     }
 
+    //checks if a hand has a playable card
     protected boolean containsPlayable (){
         boolean anyPlayableCard = false;
         for (Card c:hand){
@@ -65,8 +70,11 @@ public abstract class Player {
         return anyPlayableCard;
     }
 
+    //supposed to be overwritten decides if more cards should be played
     protected abstract boolean wannaPlay();
 
+    //takes the numbers and color of an input and gives us the actual card from
+    //the hand
     protected Optional<Card> chooseCard(int number, Color color){
         Card found = null;
         for (Card c:hand){
@@ -81,6 +89,7 @@ public abstract class Player {
     //Debugging methods
     @Override
     public String toString(){
+        sortHand();
         StringBuilder s = new StringBuilder();
         for (Card c : hand) {
             s.append(c.toString());
@@ -92,6 +101,7 @@ public abstract class Player {
         return Collections.unmodifiableList(hand);
     }
 
+    //checks if 2 hands hold any same cards
     public static boolean compareHands(ArrayList<Card> hand1, ArrayList<Card> hand2){
         for(Card c:hand1){
             if(hand2.contains(c))

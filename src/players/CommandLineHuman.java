@@ -16,6 +16,7 @@ public class CommandLineHuman extends Player{
         super(cardsPerPlayer, deck);
     }
 
+
     @Override
     public void makeTurn (){
         wannaPlay = true;
@@ -32,8 +33,7 @@ public class CommandLineHuman extends Player{
 
         forcedToPlay = true;
         while (wannaPlay() && containsPlayable()) {
-            sortHand();
-            System.out.println(this + "Write Number and Color of card, if your done write No");
+            System.out.println(this + "\nWrite Number and Color of card, if your done write No");
             String input = sc.nextLine();
             if (input.equals("No")) {
                 if (forcedToPlay) {
