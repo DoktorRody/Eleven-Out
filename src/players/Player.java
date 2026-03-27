@@ -76,7 +76,7 @@ public abstract class Player {
 
     //takes the numbers and color of an input and gives us the actual card from
     //the hand
-    protected Optional<Card> chooseCard(int number, Color color){
+    public Optional<Card> chooseCard(int number, Color color){
         Card found = null;
         for (Card c:hand){
             if(number == c.getNumber() && color.equals(c.getColor()))
@@ -85,6 +85,9 @@ public abstract class Player {
         return Optional.ofNullable(found);
     }
 
+    public boolean handIsEmpty(){
+        return hand.isEmpty();
+    }
 
     public abstract void showPlayedCards();
 

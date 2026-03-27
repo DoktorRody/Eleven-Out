@@ -1,34 +1,43 @@
 package game;
 
 import players.CommandLineHuman;
+import players.Player;
+
+import java.util.ArrayList;
+import java.util.Scanner;
 
 //Main Class, that hosts a game
 public class Game {
-    public static void main(String[] args) {
-        Deck d = new Deck(11);
-        CommandLineHuman h1 = new CommandLineHuman(20,d);
-        CommandLineHuman h2 = new CommandLineHuman(20,d);
+    public Game (GameSetup setup){
 
-        //needs logik for how begins
-
-        //false: h1 true: h2
-        boolean turn = false;
-        while (!h1.getHand().isEmpty() && !h2.getHand().isEmpty()){
-            if(turn){
-                System.out.println();
-                System.out.println("Player 2s turn");
-                h2.makeTurn();
+        //find who is starting
+        int starting = 0;
+        for(Color c:Color.values()) {
+            if(starting != 0)
+                break;
+            for (int i = 0; i < setup.getPlayers().size(); i++) {
+                if (setup.getPlayers().get(i).chooseCard(11, c).isPresent()) {
+                    starting = i;
+                }
             }
-            else {
-                System.out.println();
-                System.out.println("Player 1s turn");
-                h1.makeTurn();
-            }
-            turn = !turn;
         }
-        if(h1.getHand().isEmpty())
-            System.out.println("player 1 won");
-        if(h2.getHand().isEmpty())
-            System.out.println("player 2 won");
+
+        //run the game
+        boolean running = true;
+        while (running){
+            setup.getPlayers().get(starting).makeTurn();
+            if(setup.getPlayers().get(starting).handIsEmpty()){
+                running = false;
+                System.out.println("Player " + starting + " won");
+            }
+
+            starting = (starting + 1) %  setup.getPlayers().size();
+        }
+    }
+
+
+    public static void main(String[] args) {
+        GameSetup setup = GameSetup.setupCommandLine();
+        Game g = new Game(setup);
     }
 }
